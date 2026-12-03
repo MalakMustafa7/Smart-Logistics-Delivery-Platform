@@ -1,0 +1,45 @@
+app:
+  jwt:
+    secret: ${ACCESS_TOKEN_SECRET}
+    expiration-ms: 7200000
+    refresh-expiration-ms: 604800000
+
+  pricing:
+    version: v1
+    currency: EGP
+    base-fare: 15.00
+    rate-per-km: 20.00
+    rate-per-extra-kg: 10.00
+    included-weight-kg: 5
+    minimum-fare: 25.00
+
+  quote-token:
+    secret: ${QUOTE_TOKEN_SECRET}
+    expiration-ms: 120000
+
+  ors:
+    base-url: https://api.heigit.org/openrouteservice
+    api-key: ${ORS_KEY_API}
+
+  assignment:
+    max-distance-meters: 15000
+    location-freshness: 5m
+    candidate-limit: 3
+    scheduler:
+      delay: 60000
+      batch-size: 10
+
+  admin:
+    email: admin@test.com
+    password: Admin@123
+
+
+spring:
+  cloud:
+    openfeign:
+      client:
+        config:
+          ors-client:
+            connect-timeout: 2000
+            read-timeout: 5000
+
